@@ -1,17 +1,51 @@
 {
   "compilerOptions": {
-    "target": "ES2020", // Set to ES2020 for modern JavaScript features
-    "module": "Node16", // Set to Node16 for proper ES module handling with Node.js 22
-    "moduleResolution": "Node16", // Enable node16 module resolution for better handling of subpath exports
-    "strict": true, // Enable strict type checking
-    "esModuleInterop": true, // Allow default imports from non-ESM modules
-    "skipLibCheck": true, // Skip checking library files for performance reasons
-    "types": ["cypress"], // Include Cypress types
-    "resolveJsonModule": true, // Allow importing JSON files
-    "downlevelIteration": true // Improve support for iterating over objects in older targets
+    // Language and module settings
+    "target": "ES2020",
+    "module": "Node16",
+    "moduleResolution": "Node16",
+    "lib": ["ES2020", "DOM"],
+
+    // Type checking - strict mode
+    "strict": true,
+    "noUnusedLocals": true,
+    "noUnusedParameters": true,
+    "noImplicitReturns": true,
+    "noFallthroughCasesInSwitch": true,
+    "noUncheckedIndexedAccess": true,
+    "forceConsistentCasingInFileNames": true,
+
+    // Module resolution
+    "esModuleInterop": true,
+    "resolveJsonModule": true,
+    "allowSyntheticDefaultImports": true,
+
+    // Emit
+    "declaration": true,
+    "declarationMap": true,
+    "sourceMap": true,
+    "removeComments": false,
+
+    // Performance
+    "skipLibCheck": true,
+    "incremental": true,
+
+    // Type includes
+    "types": ["cypress", "node"],
+
+    // Advanced
+    "downlevelIteration": true,
+    "allowUnreachableCode": false,
+    "allowUnusedLabels": false
   },
   "include": [
-    "cypress/**/*.ts", // Include TypeScript files in Cypress
-    "cypress.config.ts" // Include the config file
+    "cypress/**/*.ts",
+    "cypress.config.ts"
+  ],
+  "exclude": [
+    "node_modules",
+    "cypress/downloads",
+    "cypress/videos",
+    "cypress/screenshots"
   ]
 }

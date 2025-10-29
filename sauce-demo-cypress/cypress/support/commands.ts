@@ -1,25 +1,34 @@
-// ***********************************************
-// This example commands.js shows you how to
-// create various custom commands and overwrite
-// existing commands.
-//
-// For more comprehensive examples of custom
-// commands please read more here:
-// https://on.cypress.io/custom-commands
-// ***********************************************
-//
-//
-// -- This is a parent command --
-// Cypress.Commands.add('login', (email, password) => { ... })
-//
-//
-// -- This is a child command --
-// Cypress.Commands.add('drag', { prevSubject: 'element'}, (subject, options) => { ... })
-//
-//
-// -- This is a dual command --
-// Cypress.Commands.add('dismiss', { prevSubject: 'optional'}, (subject, options) => { ... })
-//
-//
-// -- This will overwrite an existing command --
-// Cypress.Commands.overwrite('visit', (originalFn, url, options) => { ... })
+/**
+ * Custom Cypress Commands
+ * Reusable commands for common test operations
+ */
+
+/**
+ * Custom command to perform login
+ * @param username - The username to login with
+ * @param password - The password to login with
+ */
+Cypress.Commands.add('login', (username: string, password: string) => {
+  cy.get('#user-name').clear().type(username);
+  cy.get('#password').clear().type(password);
+  cy.get('#login-button').click();
+});
+
+/**
+ * Custom command to perform login with valid credentials from fixtures
+ */
+Cypress.Commands.add('loginWithValidCredentials', () => {
+  cy.fixture('login-data').then((data) => {
+    cy.login(data.validUser.username, data.validUser.password);
+  });
+});
+
+/**
+ * Custom command to verify user is on inventory page
+ */
+Cypress.Commands.add('verifyInventoryPage', () => {
+  cy.url().should('include', '/inventory.html');
+  cy.get('.inventory_item').should('have.length.gt', 0);
+});
+
+// Type definitions are in cypress.d.ts

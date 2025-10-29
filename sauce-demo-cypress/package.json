@@ -1,8 +1,21 @@
 {
   "name": "sauce-demo-cypress",
   "version": "1.0.0",
-  "main": "index.js",
+  "description": "End-to-end testing suite for SauceDemo using Cypress and TypeScript with BDD support",
   "license": "MIT",
+  "private": true,
+  "scripts": {
+    "test": "cypress run",
+    "test:headed": "cypress run --headed",
+    "test:chrome": "cypress run --browser chrome",
+    "test:firefox": "cypress run --browser firefox",
+    "test:edge": "cypress run --browser edge",
+    "test:spec": "cypress run --spec",
+    "open": "cypress open",
+    "cy:run": "cypress run",
+    "cy:open": "cypress open",
+    "type-check": "tsc --noEmit"
+  },
   "devDependencies": {
     "@badeball/cypress-cucumber-preprocessor": "^21.0.3",
     "@bahmutov/cypress-esbuild-preprocessor": "^2.2.4",
@@ -11,5 +24,8 @@
     "cypress": "^13.17.0",
     "esbuild": "^0.24.2",
     "typescript": "^5.7.3"
+  },
+  "engines": {
+    "node": ">=18.0.0"
   }
 }
